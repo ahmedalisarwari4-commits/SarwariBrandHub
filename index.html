@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarwari Brand Hub</title>
+    <style>
+        /* Sleek Premium All-Black Layout */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #000000; color: #FFFFFF; padding-bottom: 40px; }
+        
+        header { text-align: center; padding: 50px 20px; border-bottom: 1px solid #1a1a1a; }
+        h1 { color: #D4AF37; font-size: 2.5rem; letter-spacing: 3px; margin-bottom: 5px; }
+        header p { color: #888; font-size: 0.9rem; text-transform: uppercase; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        /* Public Catalog Grid (No Login Required to view) */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background-color: #0a0a0a; border: 1px solid #222; text-align: center; padding-bottom: 20px; border-radius: 4px; overflow: hidden; }
+        .card:hover { border-color: #D4AF37; }
+        .card img { width: 100%; height: 380px; object-fit: cover; }
+        .card h3 { margin: 15px 0 5px 0; font-size: 1.2rem; }
+        .code { color: #666; font-size: 0.85rem; margin-bottom: 10px; }
+        .price { color: #D4AF37; font-weight: bold; font-size: 1.3rem; margin-bottom: 15px; }
+        
+        /* Gold Accent Button */
+        .buy-btn { background-color: #D4AF37; color: #000000; border: none; padding: 12px 30px; font-weight: bold; text-transform: uppercase; cursor: pointer; transition: 0.3s; width: 85%; margin: 0 auto; display: block; }
+        .buy-btn:hover { background-color: #FFFFFF; }
+
+        /* Guest Checkout Form Popup */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background-color: #0a0a0a; border: 1px solid #D4AF37; padding: 30px; width: 90%; max-width: 420px; position: relative; }
+        .modal-content h2 { color: #D4AF37; margin-bottom: 20px; font-size: 1.4rem; text-align: center; }
+        .close-btn { position: absolute; top: 10px; right: 15px; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        
+        label { display: block; margin-bottom: 5px; color: #aaa; font-size: 0.85rem; text-transform: uppercase; }
+        input, textarea { width: 100%; padding: 10px; background: #111; border: 1px solid #222; color: #fff; margin-bottom: 15px; font-size: 0.95rem; }
+        input:focus, textarea:focus { border-color: #D4AF37; outline: none; }
+        .submit-btn { width: 100%; background-color: #D4AF37; color: #000; border: none; padding: 12px; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+        .submit-btn:hover { background-color: #fff; }
+
+        footer { text-align: center; padding: 40px 20px; background-color: #050505; border-top: 1px solid #1a1a1a; margin-top: 50px; font-size: 0.85rem; color: #555; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SARWARI BRAND HUB</h1>
+        <p>Premium Online Store</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            
+            <!-- Dress Item 1 -->
+            <div class="card">
+                <img src="https://unsplash.com" alt="Dress 1">
+                <h3>Luxury Velvet Kurti</h3>
+                <div class="code">Design Code: SBH-101</div>
+                <div class="price">Rs. 4,500</div>
+                <button class="buy-btn" onclick="openCheckout('SBH-101', 'Luxury Velvet Kurti', 'Rs. 4,500')">Buy Now</button>
+            </div>
+
+            <!-- Dress Item 2 -->
+            <div class="card">
+                <img src="https://unsplash.com" alt="Dress 2">
+                <h3>Premium Organza Maxi</h3>
+                <div class="code">Design Code: SBH-102</div>
+                <div class="price">Rs. 6,800</div>
+                <button class="buy-btn" onclick="openCheckout('SBH-102', 'Premium Organza Maxi', 'Rs. 6,800')">Buy Now</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Checkout Modal Form -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCheckout()">&times;</span>
+            <h2>SHIPPING DETAILS</h2>
+            <form id="orderForm" onsubmit="sendOrder(event)">
+                <input type="hidden" id="itemCode">
+                <input type="hidden" id="itemName">
+                <input type="hidden" id="itemPrice">
+
+                <label>Full Name</label>
+                <input type="text" id="custName" required placeholder="Your full name">
+
+                <label>Phone Number</label>
+                <input type="tel" id="custPhone" required placeholder="e.g., 03001234567">
+
+                <label>Shipping Address</label>
+                <textarea id="custAddress" rows="3" required placeholder="House number, Street, City..."></textarea>
+
+                <label>Payment Method</label>
+                <input type="text" value="Cash on Delivery (COD)" readonly style="color: #D4AF37; font-weight: bold;">
+
+                <button type="submit" class="submit-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sarwari Brand Hub. Solid Black Premium Layout.</p>
+    </footer>
+
+    <script>
+        function openCheckout(code, name, price) {
+            document.getElementById('itemCode').value = code;
+            document.getElementById('itemName').value = name;
+            document.getElementById('itemPrice').value = price;
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function sendOrder(e) {
+            e.preventDefault();
+            
+            // ?? REPLACE THIS with your actual phone number (Country code first, no spaces, no + sign)
+            var myWhatsAppNumber = "923001234567"; 
+
+            var itemCode = document.getElementById('itemCode').value;
+            var itemName = document.getElementById('itemName').value;
+            var itemPrice = document.getElementById('itemPrice').value;
+            var custName = document.getElementById('custName').value;
+            var custPhone = document.getElementById('custPhone').value;
+            var custAddress = document.getElementById('custAddress').value;
+
+            var textMessage = "?? *NEW ORDER* ??\n\n" +
+                              "?? *PRODUCT:* " + itemName + "\n" +
+                              "?? *CODE:* " + itemCode + "\n" +
+                              "?? *PRICE:* " + itemPrice + "\n\n" +
+                              "?? *CUSTOMER DETAILS:*\n" +
+                              "?? *Name:* " + custName + "\n" +
+                              "?? *Phone:* " + custPhone + "\n" +
+                              "?? *Address:* " + custAddress + "\n\n" +
+                              "?? *Payment:* Cash on Delivery (COD)";
+
+            var finalUrl = "https://wa.me" + myWhatsAppNumber + "?text=" + encodeURIComponent(textMessage);
+            window.open(finalUrl, '_blank');
+            closeCheckout();
+        }
+    </script>
+</body>
+</html>
